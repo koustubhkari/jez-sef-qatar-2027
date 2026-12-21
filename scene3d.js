@@ -1,138 +1,163 @@
-// Lazy-loaded Three.js 3D Orbital Trajectory & Vehicle Viewport
-// Automatically loads assets/models/hydrogen.glb if present, or renders the
-// procedural Titans Orbital Spaceplane + Earth-to-Moon trajectory with zero errors.
-
+// Lazy-loaded Three.js Conceptual Earth-to-Moon Reusable Spaceplane Visualisation
 const container = document.getElementById('threeContainer');
 const loaderEl = document.getElementById('threeLoader');
 const statusLabel = document.getElementById('sceneStatusLabel');
-const sourceBadge = document.getElementById('modelSourceBadge');
+const stageChip = document.getElementById('stageActiveChip');
+
+const STAGE_META = [
+  { t: 0.08, focus: 'earth', label: 'Stage 01: Earth Operations' },
+  { t: 0.25, focus: 'craft', label: 'Stage 02: Spaceplane Ascent' },
+  { t: 0.44, focus: 'craft', label: 'Stage 03: Orbital Operations' },
+  { t: 0.68, focus: 'craft', label: 'Stage 04: Lunar Transfer' },
+  { t: 0.90, focus: 'moon', label: 'Stage 05: Lunar Exploration' }
+];
 
 let initialized = false;
 
-async function initThreeScene() {
+async function initScene() {
   if (initialized || !container) return;
   initialized = true;
-
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   try {
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-
     const width = container.clientWidth || 600;
-    const height = container.clientHeight || 430;
+    const height = container.clientHeight || 440;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 120);
-    camera.position.set(0, 3.2, 10.5);
+    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 140);
+    camera.position.set(0, 3.0, 10.6);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
-    // Subtle lighting
-    scene.add(new THREE.AmbientLight(0x94a3b8, 0.9));
-    const keyLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
+    // Lighting
+    scene.add(new THREE.AmbientLight(0x94a3b8, 0.95));
+    const keyLight = new THREE.DirectionalLight(0x38bdf8, 2.3);
     keyLight.position.set(6, 8, 6);
     scene.add(keyLight);
+    const rimLight = new THREE.PointLight(0xf59e0b, 1.6, 26);
+    rimLight.position.set(-5, -2, 4);
+    scene.add(rimLight);
 
-    const warmLight = new THREE.PointLight(0xf59e0b, 1.8, 25);
-    warmLight.position.set(-5, -2, 4);
-    scene.add(warmLight);
-
-    // Background stars
+    // Stars
     const starGeo = new THREE.BufferGeometry();
     const starPts = [];
     for (let i = 0; i < 420; i++) {
-      starPts.push((Math.random() - 0.5) * 50, (Math.random() - 0.5) * 35, (Math.random() - 0.5) * 40 - 8);
+      starPts.push((Math.random() - 0.5) * 52, (Math.random() - 0.5) * 36, (Math.random() - 0.5) * 40 - 8);
     }
     starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
     scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xcbd5e1, size: 0.06 })));
 
     // Earth
     const earth = new THREE.Mesh(
-      new THREE.SphereGeometry(1.45, 36, 36),
-      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.55, metalness: 0.15, emissive: 0x03254c, emissiveIntensity: 0.55 })
+      new THREE.SphereGeometry(1.48, 36, 36),
+      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.55, metalness: 0.15, emissive: 0x03254c, emissiveIntensity: 0.6 })
     );
-    earth.position.set(-3.4, -0.3, 0);
+    earth.position.set(-3.6, -0.35, 0);
     scene.add(earth);
 
-    // Earth atmosphere halo
     const atmo = new THREE.Mesh(
-      new THREE.SphereGeometry(1.56, 32, 32),
+      new THREE.SphereGeometry(1.6, 32, 32),
       new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, side: THREE.BackSide })
     );
     earth.add(atmo);
 
-    // Moon (Titania Lunar 2125)
+    // Orbital Station Ring Node (LEO Staging)
+    const stationRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.28, 0.03, 12, 32),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.8, roughness: 0.2 })
+    );
+    stationRing.position.set(-1.35, 1.38, 0.8);
+    stationRing.rotation.x = Math.PI / 3;
+    scene.add(stationRing);
+
+    // Moon
     const moon = new THREE.Mesh(
-      new THREE.SphereGeometry(0.72, 32, 32),
+      new THREE.SphereGeometry(0.75, 32, 32),
       new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85, metalness: 0.08 })
     );
-    moon.position.set(3.6, 0.65, -0.4);
+    moon.position.set(3.7, 0.7, -0.4);
     scene.add(moon);
 
-    // Orbital Trajectory Curve
+    // Trajectory Curve
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-3.4, -0.3, 0),
-      new THREE.Vector3(-1.3, 1.45, 0.9),
-      new THREE.Vector3(1.2, 1.35, -0.5),
-      new THREE.Vector3(3.6, 0.65, -0.4)
+      new THREE.Vector3(-3.6, -0.35, 0),
+      new THREE.Vector3(-1.35, 1.38, 0.8),
+      new THREE.Vector3(1.25, 1.32, -0.45),
+      new THREE.Vector3(3.7, 0.7, -0.4)
     ]);
-    const pathGeo = new THREE.TubeGeometry(curve, 64, 0.022, 8, false);
-    const pathMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
-    scene.add(new THREE.Mesh(pathGeo, pathMat));
-
-    // Spacecraft / Hydrogen Vehicle Group
-    const craftGroup = new THREE.Group();
-    const fuselage = new THREE.Mesh(
-      new THREE.ConeGeometry(0.24, 1.05, 16),
-      new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.65, roughness: 0.25 })
+    scene.add(
+      new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 72, 0.02, 8, false),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 })
+      )
     );
-    fuselage.rotation.z = -Math.PI / 2;
-    craftGroup.add(fuselage);
 
-    const wing = new THREE.Mesh(
-      new THREE.BoxGeometry(0.42, 0.04, 0.95),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 })
+    // Conceptual Reusable Delta-Wing Spaceplane (Not a Rocket)
+    const spaceplane = new THREE.Group();
+    const hullMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.65, roughness: 0.22 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.75, roughness: 0.3 });
+
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.18, 0.95, 16), hullMat);
+    body.rotation.x = Math.PI / 2;
+    spaceplane.add(body);
+
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.32, 16), hullMat);
+    nose.rotation.x = Math.PI / 2;
+    nose.position.z = 0.63;
+    spaceplane.add(nose);
+
+    // Delta Wings
+    const wingShape = new THREE.Shape();
+    wingShape.moveTo(0, 0.35);
+    wingShape.lineTo(0.62, -0.38);
+    wingShape.lineTo(0, -0.42);
+    wingShape.lineTo(-0.62, -0.38);
+    wingShape.closePath();
+    const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: 0.03, bevelEnabled: false });
+    const wings = new THREE.Mesh(wingGeo, darkMat);
+    wings.rotation.x = Math.PI / 2;
+    wings.position.y = -0.04;
+    spaceplane.add(wings);
+
+    // Twin vertical tail fins
+    const finGeo = new THREE.BoxGeometry(0.03, 0.22, 0.22);
+    const finL = new THREE.Mesh(finGeo, hullMat);
+    finL.position.set(-0.22, 0.1, -0.35);
+    finL.rotation.z = 0.25;
+    const finR = new THREE.Mesh(finGeo, hullMat);
+    finR.position.set(0.22, 0.1, -0.35);
+    finR.rotation.z = -0.25;
+    spaceplane.add(finL, finR);
+
+    // Cockpit canopy
+    const canopy = new THREE.Mesh(
+      new THREE.BoxGeometry(0.11, 0.08, 0.22),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
     );
-    wing.position.set(-0.12, -0.02, 0);
-    craftGroup.add(wing);
+    canopy.position.set(0, 0.1, 0.34);
+    spaceplane.add(canopy);
 
-    const thrusterGlow = new THREE.Mesh(
-      new THREE.SphereGeometry(0.12, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xf59e0b })
-    );
-    thrusterGlow.position.set(-0.56, 0, 0);
-    craftGroup.add(thrusterGlow);
+    // Thruster glow
+    const thruster = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+    thruster.position.set(0, 0, -0.52);
+    spaceplane.add(thruster);
 
-    scene.add(craftGroup);
-
-    // Optional external hydrogen.glb hook: set HYDROGEN_MODEL_URL to 'assets/models/hydrogen.glb' when added
-    const HYDROGEN_MODEL_URL = null;
-    if (HYDROGEN_MODEL_URL) {
-      const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
-      const gltfLoader = new GLTFLoader();
-      gltfLoader.load(HYDROGEN_MODEL_URL, (gltf) => {
-        craftGroup.clear();
-        gltf.scene.scale.setScalar(0.5);
-        craftGroup.add(gltf.scene);
-        sourceBadge.textContent = 'Hydrogen 3D Model';
-      });
-    }
-
+    scene.add(spaceplane);
     if (loaderEl) loaderEl.remove();
 
-    // Camera & Drag Interaction
-    let targetCamPos = new THREE.Vector3(0, 2.8, 10.2);
-    let targetLookAt = new THREE.Vector3(0, 0.3, 0);
-    let currentLookAt = new THREE.Vector3(0, 0.3, 0);
+    let targetCamPos = new THREE.Vector3(0, 3.0, 10.6);
+    let targetLookAt = new THREE.Vector3(0, 0.35, 0);
+    let currentLookAt = new THREE.Vector3(0, 0.35, 0);
+    let zoomFactor = 1.0;
+    let progressT = 0.25;
+    let autoCruise = !reduced;
     let isDragging = false;
-    let prevX = 0;
-    let prevY = 0;
-    let orbitYaw = 0;
-    let orbitPitch = 0;
-    let progressT = 0.42;
+    let prevX = 0, prevY = 0;
+    let yaw = 0, pitch = 0;
 
     container.addEventListener('pointerdown', (e) => {
       isDragging = true;
@@ -142,46 +167,63 @@ async function initThreeScene() {
     window.addEventListener('pointerup', () => { isDragging = false; });
     window.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
-      orbitYaw += (e.clientX - prevX) * 0.005;
-      orbitPitch = Math.max(-0.5, Math.min(0.6, orbitPitch + (e.clientY - prevY) * 0.004));
+      yaw += (e.clientX - prevX) * 0.005;
+      pitch = Math.max(-0.5, Math.min(0.6, pitch + (e.clientY - prevY) * 0.004));
       prevX = e.clientX;
       prevY = e.clientY;
     });
 
+    container.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoomFactor = Math.max(0.55, Math.min(1.65, zoomFactor + e.deltaY * 0.0008));
+    }, { passive: false });
+
     const setFocus = (mode) => {
-      orbitYaw = 0;
-      orbitPitch = 0;
+      yaw = 0;
+      pitch = 0;
+      zoomFactor = 1.0;
       if (mode === 'earth') {
-        targetCamPos.set(-3.4, 1.1, 4.4);
+        targetCamPos.set(-3.6, 1.1, 4.6);
         targetLookAt.copy(earth.position);
-        progressT = 0.14;
       } else if (mode === 'craft') {
         const pt = curve.getPointAt(progressT);
-        targetCamPos.set(pt.x + 1.4, pt.y + 1.1, pt.z + 3.2);
+        targetCamPos.set(pt.x + 1.3, pt.y + 0.9, pt.z + 3.0);
         targetLookAt.copy(pt);
       } else if (mode === 'moon') {
-        targetCamPos.set(3.6, 1.5, 3.6);
+        targetCamPos.set(3.7, 1.5, 3.8);
         targetLookAt.copy(moon.position);
-        progressT = 0.86;
       } else {
-        targetCamPos.set(0, 2.8, 10.2);
-        targetLookAt.set(0, 0.3, 0);
+        targetCamPos.set(0, 3.0, 10.6);
+        targetLookAt.set(0, 0.35, 0);
       }
     };
 
     document.querySelectorAll('[data-cam]').forEach((btn) => {
       btn.addEventListener('click', () => setFocus(btn.dataset.cam));
     });
-    document.getElementById('resetCamBtn')?.addEventListener('click', () => setFocus('overview'));
+    document.getElementById('resetCamBtn')?.addEventListener('click', () => {
+      autoCruise = !reduced;
+      setFocus('overview');
+    });
+    document.getElementById('zoomInBtn')?.addEventListener('click', () => {
+      zoomFactor = Math.max(0.55, zoomFactor - 0.15);
+    });
+    document.getElementById('zoomOutBtn')?.addEventListener('click', () => {
+      zoomFactor = Math.min(1.65, zoomFactor + 0.15);
+    });
 
-    document.querySelectorAll('.telemetry-step').forEach((step) => {
-      step.addEventListener('click', () => {
-        document.querySelectorAll('.telemetry-step').forEach((s) => s.classList.remove('is-active'));
-        step.classList.add('is-active');
-        const p = Number(step.dataset.phase);
-        if (p === 0) setFocus('earth');
-        if (p === 1) { progressT = 0.48; setFocus('craft'); }
-        if (p === 2) setFocus('moon');
+    document.querySelectorAll('.stage-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stage-btn').forEach((s) => s.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const idx = Number(btn.dataset.stage);
+        const meta = STAGE_META[idx];
+        if (meta) {
+          progressT = meta.t;
+          autoCruise = false;
+          stageChip.textContent = meta.label;
+          setFocus(meta.focus);
+        }
       });
     });
 
@@ -202,20 +244,23 @@ async function initThreeScene() {
     const animate = () => {
       raf = requestAnimationFrame(animate);
       if (!reduced) {
-        earth.rotation.y += 0.0025;
-        moon.rotation.y += 0.0018;
-        progressT = (progressT + 0.0007) % 1;
+        earth.rotation.y += 0.0022;
+        moon.rotation.y += 0.0016;
+        stationRing.rotation.z += 0.006;
+        if (autoCruise) progressT = (progressT + 0.0006) % 1;
       }
+
       const pos = curve.getPointAt(progressT);
       const tangent = curve.getTangentAt(progressT);
-      craftGroup.position.copy(pos);
-      craftGroup.lookAt(pos.clone().add(tangent));
+      spaceplane.position.copy(pos);
+      spaceplane.lookAt(pos.clone().add(tangent));
 
-      const desired = targetCamPos.clone();
-      desired.x += Math.sin(orbitYaw) * 2.2;
-      desired.y += orbitPitch * 2.5;
-      camera.position.lerp(desired, 0.06);
-      currentLookAt.lerp(targetLookAt, 0.06);
+      const offset = targetCamPos.clone().sub(targetLookAt).multiplyScalar(zoomFactor);
+      const desired = targetLookAt.clone().add(offset);
+      desired.x += Math.sin(yaw) * 2.4;
+      desired.y += pitch * 2.4;
+      camera.position.lerp(desired, 0.07);
+      currentLookAt.lerp(targetLookAt, 0.07);
       camera.lookAt(currentLookAt);
 
       renderer.render(scene, camera);
@@ -226,11 +271,11 @@ async function initThreeScene() {
       if (raf) cancelAnimationFrame(raf);
       renderer.dispose();
     });
-  } catch (err) {
+  } catch {
     if (loaderEl) {
-      loaderEl.innerHTML = '<span>Interactive 3D view unavailable on this device. Earth-to-Moon mission telemetry remains active.</span>';
+      loaderEl.innerHTML = '<span>WebGL 3D view is unavailable on this device. Use the 5 conceptual mission stages on the left to explore the Earth-to-Moon spaceplane journey.</span>';
     }
-    if (statusLabel) statusLabel.textContent = 'ORBITAL TELEMETRY • FALLBACK VIEW';
+    if (statusLabel) statusLabel.textContent = 'CONCEPTUAL MISSION FLOW • FALLBACK VIEW';
   }
 }
 
@@ -238,11 +283,11 @@ if (container) {
   const observer = new IntersectionObserver(
     (entries) => {
       if (entries.some((e) => e.isIntersecting)) {
-        initThreeScene();
+        initScene();
         observer.disconnect();
       }
     },
-    { rootMargin: '240px' }
+    { rootMargin: '250px' }
   );
   observer.observe(container);
 }

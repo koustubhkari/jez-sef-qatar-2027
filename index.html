@@ -3,294 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Junior Exploration Zone (JEZ) | SEF Qatar 2027 — Titans Space Industries</title>
-  <meta name="description" content="The Junior Exploration Zone (JEZ) at SEF Qatar 2027: an immersive space exploration journey for young minds aged 8–14, powered by Titans Space Industries Inc." />
+  <title>Junior Exploration Zone (JEZ) | Titans Space Industries — SEF Qatar 2027</title>
+  <meta name="description" content="Junior Exploration Zone (JEZ) at SEF Qatar 2027 — an initiative of Titans Space Industries Inc. inspiring young explorers aged 8–14 through reusable spaceplanes, orbital operations, and lunar exploration." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Custom Pointer Follower (Desktop only, pointer-events-none) -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-
-  <!-- Top Scroll Progress Line -->
+  <!-- Scroll Progress Bar -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- Persistent mix-blend-difference Editorial Chrome -->
-  <header class="chrome-header">
-    <a href="#hero" class="chrome-brand" aria-label="Junior Exploration Zone Home">
-      <span class="chrome-brand__mark">JEZ®</span>
-      <span class="chrome-brand__sub">SEF QATAR 2027</span>
-    </a>
+  <!-- Sticky Aerospace Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand" aria-label="JEZ Home">
+        <img src="assets/logos/jez-logo.png" alt="Junior Exploration Zone Logo" class="brand__logo" width="84" height="47" />
+        <div class="brand__text">
+          <span class="brand__title">JEZ • SEF Qatar 2027</span>
+          <span class="brand__sub">Titans Space Industries Inc.</span>
+        </div>
+      </a>
 
-    <div class="chrome-right">
-      <a href="#partner-cta" class="chrome-cta">PARTNER / INQUIRE ↗</a>
-      <button class="orbital-menu-btn" id="menuToggle" type="button" aria-label="Open Mission Index" aria-expanded="false">
-        <span class="line"></span>
-        <span class="line"></span>
-      </button>
-    </div>
-  </header>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link is-active" data-nav="hero">Overview</a>
+        <a href="#zones" class="nav-link" data-nav="zones">7 Zones</a>
+        <a href="#orbital-3d" class="nav-link" data-nav="orbital-3d">Mission 3D</a>
+        <a href="#outcomes" class="nav-link" data-nav="outcomes">Learning</a>
+        <a href="#layer5" class="nav-link" data-nav="layer5">Layer 5</a>
+        <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
+        <a href="#partnerships" class="nav-link" data-nav="partnerships">Partners</a>
+      </nav>
 
-  <!-- Full-Screen Orbital Index Overlay -->
-  <div class="menu-overlay" id="menuOverlay" hidden>
-    <div class="menu-overlay__top">
-      <span class="mono-label">SEF QATAR 2027 • TITANS SPACE INDUSTRIES INC.</span>
-      <span class="mono-label">AGES 8–14 • TITANIA LUNAR 2125</span>
+      <div class="header-actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="openBriefingBtn">Begin Mission</button>
+        <a href="#enquiry" class="btn btn--primary btn--sm">Enquire</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
-    <nav class="menu-overlay__nav" aria-label="Full Screen Navigation">
-      <a href="#hero" class="menu-row" data-close-menu><span>HOME / LAUNCH</span><span class="menu-row__num">00</span></a>
-      <a href="#mission" class="menu-row" data-close-menu><span>THE MISSION</span><span class="menu-row__num">01</span></a>
-      <a href="#zones" class="menu-row" data-close-menu><span>SEVEN ZONES</span><span class="menu-row__num">02</span></a>
-      <a href="#orbital-3d" class="menu-row" data-close-menu><span>3D TRAJECTORY</span><span class="menu-row__num">03</span></a>
-      <a href="#outcomes" class="menu-row" data-close-menu><span>LEARNING OUTCOMES</span><span class="menu-row__num">04</span></a>
-      <a href="#layer5" class="menu-row" data-close-menu><span>BEYOND SEF (LAYER 5)</span><span class="menu-row__num">05</span></a>
-      <a href="#partner-cta" class="menu-row" data-close-menu><span>PARTNER WITH JEZ</span><span class="menu-row__num">06</span></a>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" hidden>
+      <a href="#hero" data-close-mobile>Overview</a>
+      <a href="#zones" data-close-mobile>Seven-Zone Explorer</a>
+      <a href="#orbital-3d" data-close-mobile>Earth-to-Moon 3D</a>
+      <a href="#outcomes" data-close-mobile>Learning Outcomes</a>
+      <a href="#layer5" data-close-mobile>Layer 5 &amp; Mission Passport</a>
+      <a href="#faq" data-close-mobile>FAQ</a>
+      <a href="#partnerships" data-close-mobile>Partnerships</a>
+      <a href="#enquiry" class="btn btn--primary btn--full" data-close-mobile>Enquire / Partner</a>
     </nav>
-  </div>
+  </header>
 
   <main>
     <!-- =========================================================
-         01 — HERO: ATMOSPHERIC LAUNCHPAD (DARK OBSIDIAN)
+         HERO — ENTER THE TSI AEROSPACE EXPERIENCE
          ========================================================= -->
-    <section id="hero" class="hero">
-      <canvas id="starfieldCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-aura hero-aura--cyan" aria-hidden="true"></div>
-      <div class="hero-aura hero-aura--amber" aria-hidden="true"></div>
+    <section id="hero" class="hero" data-section="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
+        <div class="earth-limb"></div>
+        <!-- Conceptual Reusable Spaceplane Flight Visual -->
+        <svg class="spaceplane-hero-svg" viewBox="0 0 900 320" fill="none" role="img" aria-label="Conceptual reusable spaceplane ascending above Earth horizon">
+          <path d="M40 285 Q 420 110 860 95" stroke="url(#trailGrad)" stroke-width="2" stroke-dasharray="6 6" opacity="0.65" />
+          <g transform="translate(530, 102) rotate(-11)">
+            <!-- Fuselage & Delta Wing Spaceplane Silhouette -->
+            <path d="M-95 10 L40 -14 L125 -2 L45 18 L-75 24 Z" fill="url(#planeBody)" stroke="#7DD3FC" stroke-width="1.2" />
+            <path d="M-55 16 L-98 -22 L-42 6 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="1" />
+            <path d="M-30 14 L-85 46 L12 18 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1" />
+            <ellipse cx="62" cy="-5" rx="18" ry="4" fill="#38BDF8" opacity="0.85" />
+            <circle cx="-94" cy="14" r="6" fill="#F59E0B" opacity="0.9" />
+          </g>
+          <defs>
+            <linearGradient id="trailGrad" x1="40" y1="285" x2="860" y2="95" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8" stop-opacity="0" />
+              <stop offset="0.55" stop-color="#38BDF8" stop-opacity="0.7" />
+              <stop offset="1" stop-color="#F59E0B" stop-opacity="0.9" />
+            </linearGradient>
+            <linearGradient id="planeBody" x1="-95" y1="10" x2="125" y2="-2" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#94A3B8" />
+              <stop offset="0.5" stop-color="#F8FAFC" />
+              <stop offset="1" stop-color="#CBD5E1" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
 
-      <div class="container hero__inner">
-        <div class="hero__status" data-hero-in>
-          <span class="pulse-ring"></span>
-          <span>SEF QATAR 2027 • NEXT GENERATION ASTRONAUTS</span>
+      <div class="container hero__center">
+        <div class="hero__logo-spotlight" data-hero-in>
+          <img src="assets/logos/jez-logo.png" alt="Junior Exploration Zone — Learn, Explore, Build, Discover" class="hero__jez-logo" width="620" height="346" />
         </div>
 
-        <div class="hero__emblem-wrap" data-hero-in>
-          <img src="assets/logos/jez-logo.webp" alt="Junior Exploration Zone — Learn, Explore, Build, Discover" class="hero__emblem" width="380" height="212" />
+        <div class="hero__eyebrow" data-hero-in>
+          <span class="status-dot"></span>
+          <span>Titans Space Industries Inc. • SEF Qatar 2027</span>
         </div>
 
         <h1 class="hero__title" data-hero-in>
-          <span>THE UNIVERSE</span>
-          <span class="serif-italic">IS YOURS</span>
-          <span>TO EXPLORE.</span>
+          Next-Generation Aerospace.<br />
+          <span class="text-gradient">Built for Young Explorers.</span>
         </h1>
 
         <p class="hero__lead" data-hero-in>
-          Your journey beyond Earth begins here. An immersive space exploration experience for young minds aged 8–14, powered by <strong>Titans Space Industries Inc.</strong>
+          The <strong>Junior Exploration Zone (JEZ)</strong> brings Titans Space Industries’ vision of reusable spaceplanes, orbital operations, and future <strong>2035</strong> lunar exploration to life for young minds aged <strong>8–14</strong> at <strong>Space Economic Forum (SEF) Qatar 2027</strong>.
         </p>
 
-        <div class="hero__cta-row" data-hero-in>
-          <a href="#zones" class="btn btn--glow">Explore the 7 Zones</a>
-          <a href="#mission" class="btn btn--outline-light">Begin the Mission ↓</a>
+        <div class="hero__ctas" data-hero-in>
+          <button type="button" class="btn btn--primary" id="heroBriefingBtn">Explore the Mission</button>
+          <a href="#zones" class="btn btn--ghost">Discover the Seven Zones</a>
         </div>
 
-        <div class="hero__partners" data-hero-in>
-          <img src="assets/logos/sef27-logo.webp" alt="Space Economic Forum Qatar 2027" width="120" height="67" />
-          <span class="sep-line"></span>
-          <img src="assets/logos/tsi-logo.webp" alt="Titans Space Industries Inc." width="120" height="47" />
+        <div class="hero__brand-strip" data-hero-in>
+          <img src="assets/logos/sef27-logo.webp" alt="Space Economic Forum Qatar 2027 Logo" width="120" height="67" />
+          <span class="v-sep" aria-hidden="true"></span>
+          <img src="assets/logos/tsi-logo.webp" alt="Titans Space Industries Logo" width="128" height="50" />
         </div>
-      </div>
-
-      <!-- Vertical Right-Edge Telemetry Rail -->
-      <div class="hero-rail" aria-hidden="true">
-        <span class="rail-line"></span>
-        <span>25.2854° N • DOHA</span>
-        <span class="rail-line"></span>
       </div>
     </section>
 
     <!-- =========================================================
-         02 — MISSION PROLOGUE (LUNAR PARCHMENT #F5F4F0)
+         MISSION STORY & ARCHITECTURE OVERVIEW
          ========================================================= -->
-    <section id="mission" class="section-light mission-section">
-      <!-- Scroll-drawn SVG orbital arc -->
-      <svg class="scroll-arc-svg" viewBox="0 0 1200 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <path id="missionArcPath" d="M-40 190 C 300 20, 900 20, 1240 190" stroke="rgba(10,16,36,0.12)" stroke-width="2" />
-        <path id="missionArcDraw" d="M-40 190 C 300 20, 900 20, 1240 190" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
-      </svg>
-
+    <section id="mission" class="section section--bordered" data-section="mission">
       <div class="container">
-        <div class="editorial-grid">
-          <div class="editorial-left" data-reveal>
-            <span class="eyebrow-dark">01 / WELCOME TO JEZ</span>
+        <div class="two-col-split">
+          <div data-reveal>
+            <span class="section-kicker">01 / The JEZ Mission</span>
             <h2>Your Journey Beyond Earth Begins Here</h2>
-            <p class="editorial-lead">
-              Launching at <strong>SEF Qatar 2027</strong>, the Junior Exploration Zone invites young explorers aged <strong>8–14</strong> into a connected lunar mission: <em class="serif-accent">Titania Lunar 2125</em>.
+            <p class="lead-copy">
+              Powered by <strong>Titans Space Industries Inc.</strong> at <strong>SEF Qatar 2027</strong>, JEZ inspires young explorers to prepare for humanity’s upcoming <strong>2035</strong> lunar and orbital missions.
             </p>
-            <p class="editorial-body">
-              Instead of passive displays, children arrive at <strong>The Hive</strong>, complete Fit-to-Fly readiness, experience a virtual Earth-to-Moon transit, and collaborate across seven specialized zones—discovering where they fit in humanity’s future in space.
-            </p>
-
-            <div class="mission-stats-row">
-              <div>
-                <span class="stat-num" data-count="8" data-suffix="–14">8–14</span>
-                <span class="stat-label">Target Age Group</span>
-              </div>
-              <div>
-                <span class="stat-num" data-count="7" data-suffix="">7</span>
-                <span class="stat-label">Connected Zones</span>
-              </div>
-              <div>
-                <span class="stat-num" data-count="2125" data-suffix="">2125</span>
-                <span class="stat-label">Titania Lunar Mission</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="editorial-right" data-reveal>
-            <div class="light-frame">
-              <div class="light-frame__bar">
-                <span class="mono-dark">OFFICIAL MISSION ARCHITECTURE</span>
-                <button type="button" class="btn-link-dark" data-lightbox="assets/infographics/infographic-3.webp" data-caption="The JEZ Journey at SEF — 7 Connected Zones &amp; Layer 5">
-                  EXPAND FULL VIEW ↗
-                </button>
-              </div>
-              <img src="assets/infographics/infographic-3.webp" alt="The JEZ Journey at SEF Infographic" loading="lazy" width="1400" height="700" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         03 — SEVEN ZONES: MARQUEE + 3D PERSPECTIVE SCROLLSTACK (DARK)
-         ========================================================= -->
-    <section id="zones" class="section-dark zones-section">
-      <!-- Giant Continuous Editorial Marquee -->
-      <div class="marquee-band" aria-hidden="true">
-        <div class="marquee-track">
-          <span>SEVEN ZONES — ONE CONNECTED MISSION — TITANIA LUNAR 2125 — LEARN • EXPLORE • BUILD • DISCOVER —&nbsp;</span>
-          <span>SEVEN ZONES — ONE CONNECTED MISSION — TITANIA LUNAR 2125 — LEARN • EXPLORE • BUILD • DISCOVER —&nbsp;</span>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="zones-intro" data-reveal>
-          <div>
-            <span class="eyebrow-light">02 / THE EXPLORATION EXPERIENCE</span>
-            <h2>Seven Mission Badges.<br /><span class="serif-italic">One Continuous Journey.</span></h2>
-          </div>
-          <p class="zones-intro__sub">
-            Scroll through the mission stack below—or select any badge to jump directly to its zone, meet the crew mascot, and inspect the official activity brief.
-          </p>
-        </div>
-
-        <!-- Quick-Jump Badge Strip -->
-        <div class="badge-jump-strip" data-reveal>
-          <a href="#zone-evr" class="jump-badge"><img src="assets/badges/badge-evr.webp" alt="EVR Badge" width="56" height="56" loading="lazy" /><span>EVR</span></a>
-          <a href="#zone-z0" class="jump-badge"><img src="assets/badges/badge-z0.webp" alt="Zone 0 Badge" width="56" height="56" loading="lazy" /><span>Zone 0</span></a>
-          <a href="#zone-z1" class="jump-badge"><img src="assets/badges/badge-z1.webp" alt="Zone 1 Badge" width="56" height="56" loading="lazy" /><span>Zone 1</span></a>
-          <a href="#zone-z2" class="jump-badge"><img src="assets/badges/badge-z2.webp" alt="Zone 2 Badge" width="56" height="56" loading="lazy" /><span>Zone 2</span></a>
-          <a href="#zone-z3" class="jump-badge"><img src="assets/badges/badge-z3.webp" alt="Zone 3 Badge" width="56" height="56" loading="lazy" /><span>Zone 3</span></a>
-          <a href="#zone-z4" class="jump-badge"><img src="assets/badges/badge-z4.webp" alt="Zone 4 Badge" width="56" height="56" loading="lazy" /><span>Zone 4</span></a>
-          <a href="#zone-aid" class="jump-badge"><img src="assets/badges/badge-aid.webp" alt="AID Badge" width="56" height="56" loading="lazy" /><span>AID</span></a>
-        </div>
-
-        <!-- 3D Perspective ScrollStack Container -->
-        <div class="scroll-stack" id="zoneScrollStack">
-          <!-- Cards rendered dynamically by app.js from official ZONES_DATA -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         04 — IMMERSIVE 3D EARTH-TO-MOON TRAJECTORY (OBSERVATORY)
-         ========================================================= -->
-    <section id="orbital-3d" class="section-dark orbital-section">
-      <div class="container">
-        <div class="orbital-grid">
-          <div class="orbital-copy" data-reveal>
-            <span class="eyebrow-light">03 / FLIGHT TRAJECTORY</span>
-            <h2>Earth to Moon:<br /><span class="serif-italic">Titania Lunar 2125</span></h2>
-            <p class="orbital-lead">
-              Every rotation mirrors a real deep-space mission profile—from launch readiness at The Hive to cis-lunar communications and lunar surface operations.
-            </p>
-
-            <div class="phase-list">
-              <button type="button" class="telemetry-step is-active" data-phase="0">
-                <span class="phase-code">01 / LEO DEPARTURE</span>
-                <strong>Zone 0 — Fit-to-Fly &amp; Launch</strong>
-                <p>Squads assemble, complete readiness checks, and depart Low Earth Orbit.</p>
-              </button>
-              <button type="button" class="telemetry-step" data-phase="1">
-                <span class="phase-code">02 / CIS-LUNAR TRANSIT</span>
-                <strong>Zone 2 — MOC Telemetry &amp; Comms</strong>
-                <p>Mission Control teams monitor spacecraft health and resolve live anomalies.</p>
-              </button>
-              <button type="button" class="telemetry-step" data-phase="2">
-                <span class="phase-code">03 / LUNAR SURFACE</span>
-                <strong>Zones 1, 3 &amp; 4 — Rovers, Food &amp; Habitats</strong>
-                <p>Deploy rovers, test regolith agriculture, and construct the Moonbase.</p>
-              </button>
-            </div>
-          </div>
-
-          <div class="orbital-stage" data-reveal>
-            <div class="viewport-shell">
-              <div class="viewport-bar">
-                <span class="mono-label" id="sceneStatusLabel">3D ORBITAL VIEWPORT • DRAG TO ORBIT</span>
-                <span class="hud-pill" id="modelSourceBadge">Interactive WebGL</span>
-              </div>
-              <div id="threeContainer" class="three-container" aria-label="Interactive 3D Earth to Moon trajectory">
-                <div class="three-loader" id="threeLoader">
-                  <div class="spinner"></div>
-                  <span>Initializing 3D Orbital Trajectory…</span>
-                </div>
-              </div>
-              <div class="viewport-bar viewport-bar--bottom">
-                <button type="button" class="hud-btn" data-cam="earth">Focus Earth</button>
-                <button type="button" class="hud-btn" data-cam="craft">Focus Vehicle</button>
-                <button type="button" class="hud-btn" data-cam="moon">Focus Moon</button>
-                <button type="button" class="hud-btn" id="resetCamBtn">Overview</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         05 — EDUCATIONAL OUTCOMES & GRADUATION PATCH (LIGHT)
-         ========================================================= -->
-    <section id="outcomes" class="section-light outcomes-section">
-      <div class="container">
-        <div class="outcomes-head" data-reveal>
-          <span class="eyebrow-dark">04 / LEARN THROUGH EXPLORATION</span>
-          <h2>Curiosity for Young Explorers.<br />Confidence for Parents &amp; Educators.</h2>
-        </div>
-
-        <div class="outcomes-metrics" data-reveal>
-          <article class="metric-block">
-            <span class="metric-index">01. SYSTEMS THINKING</span>
-            <h3>One Connected Mission</h3>
-            <p>Children experience how engineering, communications, biology, and habitat design depend on each other to sustain life beyond Earth.</p>
-          </article>
-          <article class="metric-block">
-            <span class="metric-index">02. ROBOTICS &amp; ENERGY</span>
-            <h3>Hands-On Engineering</h3>
-            <p>In Zone 1 (SETSI), teams program rovers, operate robotic arms, and connect solar power arrays to support lunar infrastructure.</p>
-          </article>
-          <article class="metric-block">
-            <span class="metric-index">03. SUSTAINABILITY</span>
-            <h3>Earth &amp; Space Stewardship</h3>
-            <p>In Zone 3 (GPBE), young agronomists compare Earth compost with lunar/Martian regolith and test closed-loop Aqua Filtration.</p>
-          </article>
-          <article class="metric-block">
-            <span class="metric-index">04. HUMAN FACTORS</span>
-            <h3>Calm Communication</h3>
-            <p>In Zone 2 (MOC), crews practice structured radio exchanges, fault diagnosis, and collaborative decision-making under pressure.</p>
-          </article>
-        </div>
-
-        <div class="patch-showcase" data-reveal>
-          <img src="assets/badges/graduation-patch.webp" alt="Mission Accomplished SEF Qatar 2027 Graduation Patch" width="320" height="180" loading="lazy" />
-          <div>
-            <span class="eyebrow-dark">MISSION ACCOMPLISHED • SEF QATAR 2027</span>
-            <h3>Every Explorer Earns Their Graduation Patch</h3>
             <p>
-              Upon completing their rotation across the JEZ zones and meeting astronauts in AID, participants receive their official <strong>SEF Qatar 2027 Graduation Patch</strong>—unlocking their year-round journey in Layer 5.
+              Explorers begin in virtual reality or at <strong>The Hive (Zone 0)</strong>, complete Fit-to-Fly readiness, transition from atmospheric flight to orbital and lunar operations, and work across seven specialized zones before meeting astronauts and earning their <strong>Graduation Patch</strong>.
+            </p>
+            <div class="mission-actions-inline">
+              <button type="button" class="btn btn--primary btn--sm" id="missionBriefingTrigger">Open 6-Step Mission Briefing</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-lightbox="assets/infographics/infographic-3.webp" data-caption="The JEZ Journey at SEF — 7 Connected Zones &amp; Layer 5">Inspect Mission Infographic ↗</button>
+            </div>
+          </div>
+
+          <div class="visual-card" data-reveal>
+            <div class="visual-card__bar">
+              <span class="mono-tag">SEF Qatar 2027 • Mission Architecture</span>
+              <button type="button" class="btn-link" data-lightbox="assets/infographics/infographic-3.webp" data-caption="The JEZ Journey at SEF — 7 Connected Zones &amp; Layer 5">Expand ↗</button>
+            </div>
+            <img src="assets/infographics/infographic-3.webp" alt="The JEZ Journey at SEF Infographic" loading="lazy" width="1400" height="700" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEVEN-ZONE EXPLORER + PROGRESS TRACKER
+         ========================================================= -->
+    <section id="zones" class="section section--alt section--bordered" data-section="zones">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="section-kicker">02 / Seven-Zone Explorer</span>
+            <h2>Explore the Seven Departments of JEZ</h2>
+            <p class="section-sub">
+              Hover over any zone button for a quick preview, or click to inspect its programme activities, mascot, and learning objectives.
+            </p>
+          </div>
+
+          <!-- Explorer Progress Tracker -->
+          <div class="progress-tracker" id="progressTracker" aria-live="polite">
+            <div class="progress-tracker__top">
+              <span class="mono-tag">Explorer Progress</span>
+              <strong id="progressCountText">0 / 7 Explored</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFillBar"></div>
+            </div>
+            <div class="progress-tracker__foot">
+              <span id="progressStatusMsg">Local device progress • No account required</span>
+              <button type="button" class="btn-reset" id="resetProgressBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Zone Cards Selector Grid -->
+        <div class="zone-cards-grid" id="zoneCardsGrid" role="tablist" aria-label="Seven JEZ Zones" data-reveal>
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Immersive Zone Detail Panel -->
+        <div class="zone-detail-panel" id="zoneDetailPanel" data-reveal>
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Mission Completion Banner (shown when 7/7 explored) -->
+        <div class="completion-banner" id="completionBanner" hidden>
+          <img src="assets/badges/graduation-patch.webp" alt="SEF Qatar 2027 Mission Accomplished Graduation Patch" width="220" height="124" loading="lazy" />
+          <div>
+            <span class="mono-tag">All 7 Zones Explored • Mission Accomplished</span>
+            <h3>You’ve Completed the JEZ Digital Walkthrough!</h3>
+            <p>
+              At SEF Qatar 2027, completing the seven zones earns explorers their physical <strong>Graduation Patch</strong> and unlocks the year-round <strong>Layer 5 Mission Passport</strong>.
             </p>
           </div>
         </div>
@@ -298,153 +212,341 @@
     </section>
 
     <!-- =========================================================
-         06 — THE FUTURE EXPLORER & LAYER 5 FLOWING ROWS (DARK)
+         INTERACTIVE EARTH-TO-MOON MISSION VISUALISATION (3D)
          ========================================================= -->
-    <section id="layer5" class="section-dark layer5-section">
+    <section id="orbital-3d" class="section section--bordered" data-section="orbital-3d">
       <div class="container">
-        <div class="layer5-header" data-reveal>
-          <span class="eyebrow-light">05 / LAYER 5 — JEZ BEYOND SEF</span>
-          <h2>“EVERY GREAT EXPLORER<br /><span class="serif-italic">STARTS WITH A QUESTION.”</span></h2>
-          <p class="layer5-sub">
-            One platform • Global reach • Local implementation. Hover any stage below to explore how a three-day festival experience becomes a year-round STEM pathway.
-          </p>
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="section-kicker">03 / Conceptual Mission Visualisation</span>
+            <h2>Earth-to-Moon Reusable Spaceplane Trajectory</h2>
+            <p class="section-sub">
+              An educational representation of TSI’s runway-to-orbit spaceplane vision, orbital operations, and future 2035 lunar transfer.
+            </p>
+          </div>
+          <span class="concept-badge">Educational &amp; Conceptual Representation</span>
         </div>
 
-        <!-- Flowing Hover Rows -->
-        <div class="flowing-list" data-reveal>
-          <div class="flowing-row">
-            <span class="flowing-row__num">01</span>
-            <span class="flowing-row__title">Activate Mission Passport</span>
-            <span class="flowing-row__desc">Continue the journey beyond SEF through the JEZ Mission Passport.</span>
-          </div>
-          <div class="flowing-row">
-            <span class="flowing-row__num">02</span>
-            <span class="flowing-row__title">Learn Cosmic Curriculum</span>
-            <span class="flowing-row__desc">Age-appropriate missions, badges, and credits—online and offline.</span>
-          </div>
-          <div class="flowing-row">
-            <span class="flowing-row__num">03</span>
-            <span class="flowing-row__title">Schools &amp; Communities</span>
-            <span class="flowing-row__desc">JEZ missions, kits, clubs, pop-up events, and national challenges.</span>
-          </div>
-          <div class="flowing-row">
-            <span class="flowing-row__num">04</span>
-            <span class="flowing-row__title">Connect Partner Ecosystems</span>
-            <span class="flowing-row__desc">Collaborate with existing education, STEM, and community initiatives.</span>
-          </div>
-          <div class="flowing-row">
-            <span class="flowing-row__num">05</span>
-            <span class="flowing-row__title">Next Generation Astronauts</span>
-            <span class="flowing-row__desc">Year-round inspiration, virtual astronaut visits, and mentoring.</span>
-          </div>
-          <div class="flowing-row">
-            <span class="flowing-row__num">06</span>
-            <span class="flowing-row__title">Return to SEF</span>
-            <span class="flowing-row__desc">Showcase projects, receive recognition, and begin the next mission cycle.</span>
-          </div>
-        </div>
-
-        <div class="layer5-infographic" data-reveal>
-          <div class="viewport-bar">
-            <span class="mono-label">LAYER 5 • YEAR-ROUND EDUCATION &amp; COMMUNITY PATHWAY</span>
-            <button type="button" class="btn-link-light" data-lightbox="assets/infographics/infographic-layer5.webp" data-caption="Layer 5: JEZ Beyond SEF — Year-Round Education Pathway">
-              EXPAND FULL VIEW ↗
+        <div class="orbital-grid">
+          <div class="stages-column" id="missionStagesList" data-reveal>
+            <!-- 5 Interactive Mission Stages populated/bound by app.js & scene3d.js -->
+            <button type="button" class="stage-btn is-active" data-stage="0">
+              <span class="stage-num">01</span>
+              <div>
+                <strong>Earth-Based Aerospace Operations</strong>
+                <p>Runway readiness, Fit-to-Fly preparation at The Hive (Zone 0), and reusable spaceplane pre-flight checks.</p>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" data-stage="1">
+              <span class="stage-num">02</span>
+              <div>
+                <strong>Spaceplane Transportation</strong>
+                <p>Atmospheric ascent to orbit aboard a conceptual reusable delta-wing spaceplane.</p>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" data-stage="2">
+              <span class="stage-num">03</span>
+              <div>
+                <strong>Orbital Operations</strong>
+                <p>Low Earth Orbit staging, telemetry coordination (Zone 2 MOC), and EVR spacewalk familiarisation.</p>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" data-stage="3">
+              <span class="stage-num">04</span>
+              <div>
+                <strong>Transfer Towards the Lunar Environment</strong>
+                <p>Cis-lunar transit monitored by mission operations and communications teams.</p>
+              </div>
+            </button>
+            <button type="button" class="stage-btn" data-stage="4">
+              <span class="stage-num">05</span>
+              <div>
+                <strong>Lunar Exploration</strong>
+                <p>Surface robotics &amp; solar power (Zone 1), space agriculture (Zone 3), and lunar habitats (Zone 4).</p>
+              </div>
             </button>
           </div>
-          <img src="assets/infographics/infographic-layer5.webp" alt="Layer 5 JEZ Beyond SEF Infographic" loading="lazy" width="1400" height="933" />
+
+          <div class="viewport-wrapper" data-reveal>
+            <div class="viewport-hud">
+              <span class="mono-tag" id="sceneStatusLabel">3D Viewport • Drag to Rotate • Scroll or Buttons to Zoom</span>
+              <span class="hud-chip" id="stageActiveChip">Stage 01: Earth Operations</span>
+            </div>
+            <div id="threeContainer" class="three-container" aria-label="Interactive 3D Earth-to-Moon Spaceplane Trajectory">
+              <div class="three-loader" id="threeLoader">
+                <div class="spinner"></div>
+                <span>Initializing 3D Aerospace Viewport…</span>
+              </div>
+            </div>
+            <div class="viewport-controls">
+              <button type="button" class="hud-btn" data-cam="earth">Focus Earth</button>
+              <button type="button" class="hud-btn" data-cam="craft">Focus Spaceplane</button>
+              <button type="button" class="hud-btn" data-cam="moon">Focus Moon</button>
+              <button type="button" class="hud-btn" id="resetCamBtn">Overview / Reset</button>
+              <div class="zoom-group">
+                <button type="button" class="hud-btn" id="zoomInBtn" aria-label="Zoom In">+</button>
+                <button type="button" class="hud-btn" id="zoomOutBtn" aria-label="Zoom Out">−</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         07 — FINAL CALL TO ACTION (LUNAR PARCHMENT #F5F4F0)
+         LEARNING OUTCOMES — INTERACTIVE EDUCATIONAL EXPERIENCE
          ========================================================= -->
-    <section id="partner-cta" class="section-light cta-section">
+    <section id="outcomes" class="section section--alt section--bordered" data-section="outcomes">
       <div class="container">
-        <div class="cta-editorial-grid">
-          <div class="cta-left" data-reveal>
-            <span class="eyebrow-dark">06 / JOIN THE MISSION</span>
-            <h2 class="cta-headline">YOUR EXPLORATION<br /><span class="serif-italic">STARTS HERE.</span></h2>
-            <p class="editorial-body">
-              Partner with <strong>Titans Space Industries Inc.</strong> to sponsor a mission zone, bring your school cohort to SEF Qatar 2027, or join the Layer 5 year-round network.
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="section-kicker">04 / Learning Outcomes</span>
+            <h2>Curiosity for Young Explorers. Clarity for Parents &amp; Schools.</h2>
+            <p class="section-sub">
+              Click any educational theme below to see how hands-on JEZ activities build real STEM capabilities.
             </p>
-            <div class="partner-chips">
-              <span>Financial Sponsorship</span>
-              <span>Equipment &amp; AV</span>
-              <span>In-Kind Support</span>
-              <span>Technical Expertise</span>
-              <span>Education Partnerships</span>
+          </div>
+        </div>
+
+        <div class="outcomes-grid" id="outcomesGrid" data-reveal>
+          <!-- Interactive expandable outcome cards rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYER 5 — JEZ BEYOND SEF + MISSION PASSPORT PREVIEW
+         ========================================================= -->
+    <section id="layer5" class="section section--bordered" data-section="layer5">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="section-kicker">05 / Layer 5 — JEZ Beyond SEF</span>
+            <h2>Year-Round Educational Programme Roadmap</h2>
+            <p class="section-sub">
+              While JEZ at SEF Qatar 2027 is a three-day live festival experience, <strong>Layer 5</strong> extends the journey year-round across schools, communities, and partner ecosystems.
+            </p>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" data-lightbox="assets/infographics/infographic-layer5.webp" data-caption="Layer 5: JEZ Beyond SEF — Year-Round Education Pathway">View Layer 5 Infographic ↗</button>
+        </div>
+
+        <!-- Interactive 6-Stage Orbital Roadmap -->
+        <div class="roadmap-grid" id="layer5Roadmap" data-reveal>
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="roadmap-detail-bar" id="roadmapDetailBar" data-reveal>
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Interactive Mission Passport Visual Preview -->
+        <div class="passport-preview" data-reveal>
+          <div class="passport-preview__info">
+            <div class="passport-head-tags">
+              <span class="section-kicker" style="margin:0;">JEZ Mission Passport</span>
+              <span class="concept-badge">Visual Preview • Not an Operational Portal</span>
+            </div>
+            <h3>Connecting the Seven Zones to Layer 5</h3>
+            <p>
+              Each explorer’s <strong>JEZ Mission Passport</strong> records their progress across the seven SEF zones and bridges their festival experience into year-round Cosmic Curriculum challenges and school activities.
+            </p>
+            <a href="#zones" class="btn btn--primary btn--sm">Explore Zones to Stamp Preview</a>
+          </div>
+
+          <div class="passport-card-mock" aria-label="Interactive JEZ Mission Passport Preview">
+            <div class="passport-card-mock__top">
+              <span>Titans Space Industries • JEZ</span>
+              <span>SEF Qatar 2027</span>
+            </div>
+            <div class="passport-stamps" id="passportStamps">
+              <!-- Synced live with Explorer Progress Tracker -->
+            </div>
+            <div class="passport-card-mock__foot">
+              <span id="passportProgressLabel">0 of 7 Zone Stamps Collected (Preview)</span>
+              <span>Layer 5 Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE FAQ
+         ========================================================= -->
+    <section id="faq" class="section section--alt section--bordered" data-section="faq">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="section-kicker">06 / Frequently Asked Questions</span>
+            <h2>Programme Information &amp; Guidance</h2>
+            <p class="section-sub">
+              Verified programme details for parents, students, educators, schools, partners, and sponsors.
+            </p>
+          </div>
+          <div class="faq-filters" role="tablist" aria-label="Filter FAQ by Audience">
+            <button type="button" class="filter-pill is-active" data-faq-filter="all">All</button>
+            <button type="button" class="filter-pill" data-faq-filter="families">Parents &amp; Students</button>
+            <button type="button" class="filter-pill" data-faq-filter="schools">Educators &amp; Schools</button>
+            <button type="button" class="filter-pill" data-faq-filter="partners">Partners &amp; Sponsors</button>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList" data-reveal>
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PARTNERSHIP & SPONSORSHIP + ENQUIRY FORM
+         ========================================================= -->
+    <section id="partnerships" class="section section--bordered" data-section="partnerships">
+      <div class="container">
+        <div class="section-header-row" data-reveal>
+          <div>
+            <span class="section-kicker">07 / Partnerships &amp; Sponsorship</span>
+            <h2>Collaborate With Titans Space Industries &amp; JEZ</h2>
+            <p class="section-sub">
+              Five structured pathways for corporate sponsors, aerospace organisations, technology providers, and educational institutions.
+            </p>
+          </div>
+        </div>
+
+        <div class="partners-grid" data-reveal>
+          <article class="partner-card">
+            <span class="partner-num">01</span>
+            <h3>Financial Sponsorship</h3>
+            <p>Support complete zone delivery, student cohort access, and SEF Qatar 2027 programme operations.</p>
+            <a href="#enquiry" class="btn-link" data-enquiry-preset="Financial Sponsorship">Enquire on Financial Sponsorship →</a>
+          </article>
+          <article class="partner-card">
+            <span class="partner-num">02</span>
+            <h3>Equipment &amp; AV Support</h3>
+            <p>Provide displays, audio-visual systems, robotics kits, workstations, or simulation hardware.</p>
+            <a href="#enquiry" class="btn-link" data-enquiry-preset="Equipment &amp; AV Support">Enquire on Equipment &amp; AV →</a>
+          </article>
+          <article class="partner-card">
+            <span class="partner-num">03</span>
+            <h3>In-Kind Support</h3>
+            <p>Contribute spacesuit replicas, regolith simulants, filtration units, signage, or mission materials.</p>
+            <a href="#enquiry" class="btn-link" data-enquiry-preset="In-Kind Support">Enquire on In-Kind Support →</a>
+          </article>
+          <article class="partner-card">
+            <span class="partner-num">04</span>
+            <h3>Technical Expertise</h3>
+            <p>Share aerospace engineers, astronauts/ASCANs, robotics specialists, or mission-control mentors.</p>
+            <a href="#enquiry" class="btn-link" data-enquiry-preset="Technical Expertise">Enquire on Technical Expertise →</a>
+          </article>
+          <article class="partner-card">
+            <span class="partner-num">05</span>
+            <h3>Educational Partnerships</h3>
+            <p>Co-develop curriculum links, school participation cohorts, and Layer 5 year-round initiatives.</p>
+            <a href="#enquiry" class="btn-link" data-enquiry-preset="Educational Partnerships">Enquire on Education Partnerships →</a>
+          </article>
+        </div>
+
+        <!-- Enquiry Form -->
+        <div id="enquiry" class="enquiry-box" data-reveal>
+          <div class="enquiry-box__info">
+            <span class="section-kicker">08 / Contact &amp; Enquiry</span>
+            <h2>Get in Touch With the JEZ Team</h2>
+            <p>
+              Select your enquiry category and complete the validated form below. Because this static site has no live server backend connected yet, submitting opens your default email client with a pre-formatted enquiry (or lets you copy the message directly).
+            </p>
+            <div class="integration-note">
+              <strong>Integration Note:</strong> Ready to connect to a form endpoint (e.g., Formspree / Netlify Forms / custom API) via <code>ENQUIRY_ENDPOINT</code> in <code>app.js</code>.
             </div>
           </div>
 
-          <form class="editorial-form" id="inquiryForm" data-reveal>
-            <div class="efield">
-              <label for="inqType">INQUIRY PATHWAY</label>
-              <select id="inqType" name="type">
-                <option value="Sponsor &amp; Partner Application (TSI)">Sponsor &amp; Partner Application (TSI)</option>
-                <option value="School Participation in SEF 2027 JEZ">School Participation in SEF 2027 JEZ</option>
-                <option value="Astronaut Inspiration &amp; Discovery (AID)">Astronaut Inspiration &amp; Discovery (AID)</option>
-                <option value="Layer 5 Year-Round Activities">Layer 5 Year-Round Activities</option>
-                <option value="General Feedback &amp; Questions">General Feedback &amp; Questions</option>
-              </select>
+          <form class="enquiry-form" id="enquiryForm" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="enqCategory">Enquiry Category <span aria-hidden="true">*</span></label>
+                <select id="enqCategory" name="category" required>
+                  <option value="">Select a category…</option>
+                  <option value="Financial Sponsorship">Sponsor — Financial Sponsorship</option>
+                  <option value="Equipment &amp; AV Support">Sponsor — Equipment &amp; AV Support</option>
+                  <option value="In-Kind Support">Sponsor — In-Kind Support</option>
+                  <option value="Technical Expertise">Partner — Technical Expertise</option>
+                  <option value="Educational Partnerships">Partner — Educational Partnerships</option>
+                  <option value="School Participation in JEZ">School Participation in SEF 2027 JEZ</option>
+                  <option value="Parent / General Enquiry">Parent / General Enquiry</option>
+                </select>
+                <span class="field-error" id="errCategory"></span>
+              </div>
+
+              <div class="field">
+                <label for="enqName">Full Name / Organisation <span aria-hidden="true">*</span></label>
+                <input id="enqName" name="name" type="text" placeholder="Your name or organisation" required />
+                <span class="field-error" id="errName"></span>
+              </div>
             </div>
-            <div class="efield">
-              <label for="inqName">NAME OR ORGANIZATION</label>
-              <input id="inqName" name="name" type="text" placeholder="Your full name or organization" required />
+
+            <div class="field">
+              <label for="enqEmail">Email Address <span aria-hidden="true">*</span></label>
+              <input id="enqEmail" name="email" type="email" placeholder="name@organisation.com" required />
+              <span class="field-error" id="errEmail"></span>
             </div>
-            <div class="efield">
-              <label for="inqEmail">EMAIL ADDRESS</label>
-              <input id="inqEmail" name="email" type="email" placeholder="name@organization.com" required />
+
+            <div class="field">
+              <label for="enqMessage">Message / Enquiry Details <span aria-hidden="true">*</span></label>
+              <textarea id="enqMessage" name="message" rows="4" placeholder="Share how you would like to participate, sponsor, or enquire…" required></textarea>
+              <span class="field-error" id="errMessage"></span>
             </div>
-            <div class="efield">
-              <label for="inqMessage">MESSAGE</label>
-              <textarea id="inqMessage" name="message" rows="3" placeholder="Tell us how you would like to participate or partner..." required></textarea>
-            </div>
-            <button type="submit" class="btn-editorial-submit">SEND EXPRESSION OF INTEREST →</button>
-            <div class="form-toast" id="formToast" hidden></div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="enqSubmitBtn">Prepare Email Enquiry</button>
+            <div class="form-status" id="enqStatus" hidden role="status"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =========================================================
-       FOOTER (DEEP SPACE #04060E)
-       ========================================================= -->
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-col">
-          <span class="mono-label">PROGRAM</span>
-          <p>Junior Exploration Zone (JEZ)<br />Space Economic Forum Qatar 2027<br />Ages 8–14 • Titania Lunar 2125</p>
-        </div>
-        <div class="footer-col">
-          <span class="mono-label">NAVIGATION</span>
-          <div class="footer-nav">
-            <a href="#mission">The Mission</a>
-            <a href="#zones">Seven Zones</a>
-            <a href="#orbital-3d">3D Trajectory</a>
-            <a href="#outcomes">Outcomes</a>
-            <a href="#layer5">Beyond SEF</a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <span class="mono-label">PARTNERS</span>
-          <div class="footer-logos">
-            <img src="assets/logos/jez-logo.webp" alt="JEZ Logo" width="76" height="42" loading="lazy" />
-            <img src="assets/logos/sef27-logo.webp" alt="SEF Qatar 2027 Logo" width="84" height="47" loading="lazy" />
-            <img src="assets/logos/tsi-logo.webp" alt="Titans Space Industries Logo" width="90" height="35" loading="lazy" />
-          </div>
-        </div>
+    <div class="container site-footer__inner">
+      <div class="footer-brand">
+        <img src="assets/logos/jez-logo.png" alt="JEZ Logo" width="82" height="46" loading="lazy" />
+        <img src="assets/logos/sef27-logo.webp" alt="SEF Qatar 2027 Logo" width="84" height="47" loading="lazy" />
+        <img src="assets/logos/tsi-logo.webp" alt="Titans Space Industries Logo" width="90" height="35" loading="lazy" />
       </div>
-
-      <div class="footer-giant" aria-hidden="true">JEZ • SEF 27</div>
-      <div class="footer-bottom">
-        <span>Powered by Titans Space Industries Inc.</span>
-        <span>Inspire • Educate • Engage • Create Pathways</span>
+      <div class="footer-links">
+        <a href="#hero">Overview</a>
+        <a href="#zones">7 Zones</a>
+        <a href="#orbital-3d">Mission 3D</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#layer5">Layer 5</a>
+        <a href="#faq">FAQ</a>
+        <a href="#enquiry">Enquire</a>
       </div>
+      <p class="footer-copy">
+        Junior Exploration Zone (JEZ) • An initiative of Titans Space Industries Inc. • SEF Qatar 2027
+      </p>
     </div>
   </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" hidden>↑</button>
+
+  <!-- 6-Step Interactive Mission Briefing Modal -->
+  <div class="modal-backdrop" id="briefingModal" hidden role="dialog" aria-modal="true" aria-labelledby="briefingTitle">
+    <div class="briefing-dialog">
+      <div class="briefing-dialog__top">
+        <span class="mono-tag" id="briefingStepTag">Step 01 of 06</span>
+        <button type="button" class="btn-skip" id="skipBriefingBtn">Skip Briefing ✕</button>
+      </div>
+      <div class="briefing-progress">
+        <div class="briefing-progress__fill" id="briefingProgressFill"></div>
+      </div>
+      <div class="briefing-body" id="briefingBody">
+        <!-- Populated by app.js -->
+      </div>
+      <div class="briefing-dialog__foot">
+        <button type="button" class="btn btn--ghost btn--sm" id="briefingBackBtn">← Back</button>
+        <button type="button" class="btn btn--primary btn--sm" id="briefingNextBtn">Next Step →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Asset Preview">
@@ -455,7 +557,7 @@
     </figure>
   </div>
 
-  <!-- Lenis + GSAP + ScrollTrigger -->
+  <!-- Deferred Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
