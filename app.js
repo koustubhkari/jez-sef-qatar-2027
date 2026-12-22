@@ -759,12 +759,6 @@ function initNavAndScroll() {
       ease: 'none',
       scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
     });
-    gsap.to('.spaceplane-hero-svg', {
-      y: -45,
-      x: 28,
-      ease: 'none',
-      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
     gsap.to('.earth-limb', {
       y: 35,
       ease: 'none',
